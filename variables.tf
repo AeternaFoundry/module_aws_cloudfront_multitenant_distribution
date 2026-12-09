@@ -107,6 +107,10 @@ Optional:
                     - default_value (optional)
                     - required (required)
             - name (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
     - viewer_certificate (block):
         - acm_certificate_arn (optional)
         - cloudfront_default_certificate (optional)
@@ -247,6 +251,11 @@ EOT
         name = string
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
     viewer_certificate = optional(list(object({
       acm_certificate_arn            = optional(string)
       cloudfront_default_certificate = optional(bool)

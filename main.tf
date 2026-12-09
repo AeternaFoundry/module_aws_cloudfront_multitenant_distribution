@@ -226,6 +226,15 @@ resource "aws_cloudfront_multitenant_distribution" "cloudfront_multitenant_distr
     }
   }
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "viewer_certificate" {
     for_each = each.value.viewer_certificate != null ? each.value.viewer_certificate : []
     content {
